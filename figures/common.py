@@ -83,5 +83,5 @@ def label(axes, letters):
 
 
 def save(f, name):
-    for e in ('png', 'pdf'): f.savefig(os.path.join(OUT, name + '.' + e), dpi=300)
-    plt.close(f); print('wrote output/%s.png and .pdf' % name)
+    f.savefig(os.path.join(OUT, name + '.png'), dpi=600)
+    plt.close(f); print('wrote output/%s.png' % name)

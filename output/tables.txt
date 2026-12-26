@@ -98,3 +98,15 @@ nu=eta  eps   N    P from W2   | stored: P        s/(2pi)     mismatch
 1       0.6   256  -           | 3.902385  -0.261378  2e-07
 2       2     128  2.0232      | 2.023208  +0.221535  2e-08
 
+Numbers in the text
+Section 4.1, compatible data: ||ubar_1|| at the end of the run on two meshes (stored in single precision, about 1e-7)
+  eps=0.001  N=64: 2.2147589e-03   N=96: 2.2147589e-03   relative difference 0e+00
+  eps=1      N=128: 3.1076963e+00   N=192: 3.1076963e+00   relative difference 0e+00
+  eps=5      N=256: 1.6978468e+01   N=192: 1.6978470e+01   relative difference 1e-07
+Section 5, compatible data, eps=0.001 and the linear solution (run with eps=1e-7, divided by eps)
+  largest relative difference of W2 for t <= 60: 8.8e-05
+  final ||ubar_1|| relative to its linear value: 0.9970
+Section 6.3, incompatible data, eps=0.2, t=500: relative L2 difference of theta from N=256
+  N=128: 8.49e-05
+  N=192: 3.67e-06
+

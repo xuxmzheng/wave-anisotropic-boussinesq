@@ -1,4 +1,4 @@
-# Code and data for "Compatible and incompatible initial data in the wave formulation of the 2D anisotropic Boussinesq system: long-time behavior through numerical studies"
+# Code and data for "Compatible and incompatible initial data in the wave formulation of the 2D anisotropic Boussinesq system"
 
 **Authors**
 
@@ -21,12 +21,12 @@ This draws all figures and prints all tables from the stored data, in about one 
 | Folder | Contents |
 |---|---|
 | `solver/` | `boussinesq.c`, the solver (C, MPI, FFTW 3), and its `Makefile` |
-| `runs/` | `runs.csv`, the parameters of all 99 runs, and `run.py`, which starts one of them |
+| `runs/` | `runs.csv`, the parameters of all 106 runs, and `run.py`, which starts one of them |
 | `analysis/` | reduction of a run to the stored data (`collect.py`), traveling-wave measure and period (`traveling.py`), relative periodicity (`recurrence.py`), the same check for the velocity (`velocity_check.py`), comparison of a new run with the stored data (`compare.py`) |
 | `data/runs/` | one small file per run: norms, temperature at three points, and the fields shown in the figures |
 | `data/long_runs/` | results of the runs to t = 100000: period, measure, recurrence; and of the two velocity checks (`velocity_check.csv`) |
 | `figures/` | the scripts below |
-| `output/` | the figures and tables that the scripts produce |
+| `output/` | the figures (PNG, 600 dpi) and tables that the scripts produce |
 
 ## Which script makes what
 
@@ -44,6 +44,7 @@ This draws all figures and prints all tables from the stored data, in about one 
 | Tables 4 and 5, types of behavior (also the examples in Table 1) | `figures/tables45.py` | all runs with nu = eta |
 | Table 6, W1 and the limit of u_1 | `figures/table6.py` | the runs of Figure 4 |
 | Table 7, relative periodic cases | `figures/table7.py` | four cases of Table 4 |
+| Text of Sections 4.1, 5 and 6.3: two meshes, linear solution, mesh differences at t = 500 | `figures/text_values.py` | the runs `set1_compatible_...` for eps = 1e-7, 0.001, 1, 5 and `set1_incompatible_nu1_eta1_eps0.2_N..._mesh` |
 | Section 6.4, theta and u repeat after T = 5.0873 | `analysis/velocity_check.py` | `set2_incompatible_nu1_eta1_eps7_N192_velocity` |
 | Section 6.5, theta and u repeat with the same P and s | `analysis/velocity_check.py` | `set1_incompatible_nu1_eta1_eps0.6_N128_velocity` |
 
