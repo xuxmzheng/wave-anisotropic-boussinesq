@@ -1,0 +1,74 @@
+# Code and data for "Compatible and incompatible initial data in the wave formulation of the 2D anisotropic Boussinesq system: long-time behavior through numerical studies"
+
+Authors, licence, DOI: to be completed before release.
+
+The package contains the solver, the parameters of every run, the data behind the figures and tables, and one script for each figure and table.
+
+## Quick start
+
+    pip install -r requirements.txt
+    python3 make_all.py
+
+This draws all figures and prints all tables from the stored data, in about one minute, into `output/`. No run is needed. Each script also works alone, for example `python3 figures/fig06.py`. On Windows, type `python` in place of `python3`. The solver itself is for Linux or another system with MPI and FFTW 3.
+
+## Contents
+
+| Folder | Contents |
+|---|---|
+| `solver/` | `boussinesq.c`, the solver (C, MPI, FFTW 3), and its `Makefile` |
+| `runs/` | `runs.csv`, the parameters of all 97 runs, and `run.py`, which starts one of them |
+| `analysis/` | reduction of a run to the stored data (`collect.py`), traveling-wave measure and period (`traveling.py`), relative periodicity (`recurrence.py`), comparison of a new run with the stored data (`compare.py`) |
+| `data/runs/` | one small file per run: norms, temperature at three points, and the fields shown in the figures |
+| `data/long_runs/` | results of the runs to t = 100000: period, measure, recurrence |
+| `figures/` | the scripts below |
+| `output/` | the figures and tables that the scripts produce |
+
+## Which script makes what
+
+| Paper | Script | Runs |
+|---|---|---|
+| Figure 1, initial values | `figures/fig01.py` | none (formulas) |
+| Figure 2, both choices of data | `figures/fig02.py` | eps = 0.2, compatible and incompatible, to t = 10000 |
+| Figure 3, compatible data, final shear | `figures/fig03.py` | compatible, eps = 0.001, 0.02, 0.2, 1, 5 |
+| Figure 4, stratification | `figures/fig04.py` | first set, eta = 1, nu = 1 and 2, eps = 1e-2 to 1e-6 |
+| Figure 5, non-stratified steady state | `figures/fig05.py` | second set, nu = eta = 1, eps = 6 |
+| Figures 6, 7, 8, traveling wave | `figures/fig06.py`, `fig07.py`, `fig08.py` | first set, nu = eta = 1, eps = 0.2 |
+| Figures 9, 10, periodic solution | `figures/fig09.py`, `fig10.py` | second set, nu = eta = 1, eps = 7 |
+| Figures 11, 12, relative periodic solution | `figures/fig11.py`, `fig12.py` | first set, nu = eta = 1, eps = 0.6 |
+| Figures 13, 14, bounded oscillation | `figures/fig13.py`, `fig14.py` | second set, nu = eta = 0.5, eps = 15 |
+| Tables 4 and 5, types of behavior (also the examples in Table 1) | `figures/tables45.py` | all runs with nu = eta |
+| Table 6, W1 and the limit of u_1 | `figures/table6.py` | the runs of Figure 4 |
+| Table 7, relative periodic cases | `figures/table7.py` | four cases of Table 4 |
+
+Tables 2 and 3 are analytical. The column `used_for` of `runs/runs.csv` gives the same information for each run. The scripts put the panels of a figure on one canvas, so the layout can differ slightly from the paper.
+
+## The computation
+
+The solver advances the vorticity and the temperature of the first-order system with the forcing R, which is equivalent to the wave formulation (see the paper). Space: Fourier pseudo-spectral with the 2/3 rule on an N x N grid. Time: fourth-order Runge-Kutta with an exact integrating factor. R is advanced exactly, mode by mode.
+
+**Initial data.** u(0) = eps u_0 and theta(0) = eps theta_0, computed in the solver from the formulas of the paper:
+
+- `data_set` 1 or 2: the first or second set of initial values (theta_0 differs, u_0 is the same).
+- `incompatible` 0: the compatible data (9)-(10), so R = 0. `incompatible` 1: the incompatible data (11)-(12), so R(0) = (nu (d22 - d11) u(0), eta (d11 - d22) theta(0)).
+
+So the parameters in `runs.csv` define each run completely.
+
+**Columns of `runs.csv`.** `nu`, `eta`, `epsilon`, `N`; end time `TMAX`; time step `dt` (`dt_first` up to time `t_first`, where a smaller first step is used); output intervals `dt_norms` and `dt_print`; start times `windows` of intervals of length `len_measure` in which the state is saved every `dt_measure`, with the modes up to `K_measure` (0 = all); times `snapshots` of the stored fields.
+
+## Running a case
+
+    cd solver && make && cd ../runs
+    python3 run.py --list
+    python3 run.py set1_incompatible_nu1_eta1_eps0.2_N256_early -np 4
+    python3 ../analysis/collect.py set1_incompatible_nu1_eta1_eps0.2_N256_early new.npz
+    python3 ../analysis/compare.py new.npz set1_incompatible_nu1_eta1_eps0.2_N256_early
+
+`run.py NAME --prepare` only writes the folder with the file `input`, for use in a batch job. For runs with saved windows, `python3 analysis/traveling.py runs/NAME` and `python3 analysis/recurrence.py runs/NAME [guess of P]` compute the period and the measures. One time step takes about 2.3 ms for N = 128 on one processor core. The short runs need minutes, the runs to t = 100000 need 3 to 30 hours on 4 to 8 cores.
+
+## Notes on the data
+
+- Files `*.npz` are read with `numpy.load`. `norms` has the columns listed in `columns`, in single precision. `tracking` is theta at the points (57,49), (80,98), (121,13) times 2 pi/128. Fields have the first index in x_1 and are given on a 128 x 128 grid.
+- W1 contains H^2 norms of the first few time units, which are not resolved for the larger eps. For such runs the level of W1 depends on N. Its late slope and the other norms do not have this problem.
+- Bounded oscillations are sensitive to small changes. A new run gives the same type of behavior, not the same values at a given time.
+- The long traveling-wave runs were continued from saved states, for N = 128 and 192 with smaller time steps at the start.
+- The full output of the runs is not included: saved states and windows, about 20 GB in total. It can be computed again with `run.py`. The stored values that need it are the shift s and the mismatch in Table 7 and the values in `data/long_runs/`.

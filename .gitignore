@@ -1,0 +1,4 @@
+__pycache__/
+solver/boussinesq
+# output of the runs (large)
+runs/*/

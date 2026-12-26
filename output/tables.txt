@@ -1,0 +1,100 @@
+
+Table 4 (first set of initial values)
+epsilon  nu=eta  N    t_end   type
+1e-05    2       128  2000    Stratification, W2 ~ exp(-0.0139 t)
+1e-05    1       128  2000    Stratification, W2 ~ exp(-0.0278 t)
+1e-05    0.5     128  2000    Stratification, W2 ~ exp(-0.0557 t)
+0.1      2       128  5000    Stratification
+0.1      2       192  5000    Stratification
+0.1      1       128  5000    Stratification
+0.1      1       192  5000    Stratification
+0.1      0.5     128  20000   Traveling wave, T = 119.88
+0.1      0.5     192  20000   Traveling wave, T = 120.17
+0.2      2       128  5000    Stratification
+0.2      2       192  5000    Stratification
+0.2      1       128  100000  Traveling wave, T = 51.14
+0.2      1       192  100000  Traveling wave, T = 50.89
+0.2      1       256  100000  Traveling wave, T = 50.82
+0.2      0.5     128  20000   Relative periodic, P = 7.9594
+0.2      0.5     192  20000   Relative periodic, P = 7.9594
+0.4      2       128  5000    Stratification
+0.4      2       192  5000    Stratification
+0.4      1       128  20000   Relative periodic, P = 4.7741
+0.4      1       192  20000   Relative periodic, P = 4.7741
+0.4      0.5     128  10000   Bounded oscillation
+0.4      0.5     192  10000   Bounded oscillation
+0.6      2       128  10000   Stratification
+0.6      2       192  10000   Stratification
+0.6      1       128  100000  Relative periodic, P = 3.9024
+0.6      1       192  100000  Relative periodic, P = 3.9024
+0.6      1       256  100000  Relative periodic, P = 3.9024
+0.6      0.5     128  10000   Bounded oscillation
+0.6      0.5     192  10000   Bounded oscillation
+0.8      2       128  20000   Traveling wave, T = 24.36
+0.8      2       192  20000   Traveling wave, T = 24.40
+0.8      1       128  10000   Bounded oscillation
+0.8      1       192  10000   Bounded oscillation
+0.8      0.5     128  10000   Bounded oscillation
+0.8      0.5     192  10000   Bounded oscillation
+1        2       128  20000   Traveling wave, T = 21.26
+1        2       192  20000   Traveling wave, T = 21.25
+1        1       128  10000   Bounded oscillation
+1        1       192  10000   Bounded oscillation
+1        0.5     128  10000   Bounded oscillation
+1        0.5     192  10000   Bounded oscillation
+2        2       128  10000   Relative periodic, P = 2.0232
+2        2       192  10000   Relative periodic, P = 2.0232
+2        1       128  10000   Bounded oscillation
+2        1       192  10000   Bounded oscillation
+2        0.5     128  10000   Bounded oscillation
+2        0.5     192  10000   Bounded oscillation
+
+Table 5 (second set of initial values)
+epsilon  nu=eta  N    t_end   type
+1e-05    2       128  2000    Stratification, W2 ~ exp(-0.0139 t)
+1e-05    1       128  2000    Stratification, W2 ~ exp(-0.0278 t)
+1e-05    0.5     128  2000    Stratification, W2 ~ exp(-0.0557 t)
+3        2       192  10000   Stratification
+3        2       256  10000   Stratification
+3        1       192  20000   Non-stratified equilibrium
+3        1       256  20000   Non-stratified equilibrium
+3        0.5     192  20000   Periodic, T = 9.4587
+3        0.5     256  20000   Periodic, T = 9.4587
+6        2       192  10000   Stratification
+6        2       256  10000   Stratification
+6        1       192  20000   Non-stratified equilibrium
+6        1       256  20000   Non-stratified equilibrium
+6        0.5     192  10000   Bounded oscillation
+6        0.5     256  10000   Bounded oscillation
+7        2       192  10000   Stratification
+7        2       256  10000   Stratification
+7        1       192  20000   Periodic, T = 5.0873
+7        1       256  20000   Periodic, T = 5.0873
+7        0.5     192  10000   Bounded oscillation
+7        0.5     256  10000   Bounded oscillation
+15       2       192  20000   Non-stratified equilibrium
+15       2       256  20000   Non-stratified equilibrium
+15       1       192  10000   Bounded oscillation
+15       1       256  10000   Bounded oscillation
+15       0.5     192  10000   Bounded oscillation
+15       0.5     256  10000   Bounded oscillation
+
+Table 6
+epsilon | nu=eta=1: W1, ||u_1||_H1 | nu=2, eta=1: W1, ||u_1||_H1 | ||u_1||_H1/eps for nu=2 | largest ||theta-eps thetabar_0||, ||u_2||_H1
+0.01    | 8.82e+02  2.66e-05 | 3.44e+03  1.22e-01 | 12.22 | 8e-10  3e-11
+0.001   | 8.80e+00  3.37e-08 | 3.44e+01  1.35e-02 | 13.50 | 5e-13  3e-14
+0.0001  | 8.80e-02  3.38e-11 | 3.44e-01  1.35e-03 | 13.51 | 5e-16  1e-15
+1e-5    | 8.80e-04  3.38e-14 | 3.44e-03  1.35e-04 | 13.51 | 9e-18  1e-16
+1e-6    | 8.80e-06  3.38e-17 | 3.44e-05  1.35e-05 | 13.51 | 9e-19  1e-17
+
+Table 7
+nu=eta  eps   N    P from W2   | stored: P        s/(2pi)     mismatch
+0.5     0.2   128  7.9594      | 7.959380  -0.261737  1e-07
+0.5     0.2   192  7.9594      | 7.959380  -0.261737  9e-08
+1       0.4   128  4.7741      | 4.774100  +0.152337  4e-08
+1       0.4   192  4.7741      | 4.774100  +0.152337  2e-08
+1       0.6   128  -           | 3.902385  -0.261378  2e-07
+1       0.6   192  3.9024      | 3.902385  -0.261378  2e-07
+1       0.6   256  -           | 3.902385  -0.261378  2e-07
+2       2     128  2.0232      | 2.023208  +0.221535  2e-08
+
