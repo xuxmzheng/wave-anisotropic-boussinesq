@@ -1,6 +1,11 @@
 # Code and data for "Compatible and incompatible initial data in the wave formulation of the 2D anisotropic Boussinesq system: long-time behavior through numerical studies"
 
-Authors, licence, DOI: to be completed before release.
+**Authors**
+
+- Jiahong Wu, Department of Mathematics, University of Notre Dame, Notre Dame, IN 46556
+- Xiaoming Zheng, Department of Mathematics, Central Michigan University, Mount Pleasant, MI 48858
+
+**License:** MIT for the code, CC BY 4.0 for the data (see [License](#license)). **DOI:** will be added at release.
 
 The package contains the solver, the parameters of every run, the data behind the figures and tables, and one script for each figure and table.
 
@@ -83,3 +88,10 @@ One time step takes about 2.3 ms for N = 128 on one processor core. The short ru
 - Bounded oscillations are sensitive to small changes. A new run gives the same type of behavior, not the same values at a given time.
 - The long traveling-wave runs were continued from saved states, for N = 128 and 192 with smaller time steps at the start.
 - The full output of the runs is not included: saved states and windows, about 20 GB in total. It can be computed again with `run.py`. The stored values that need it are the shift s and the mismatch in Table 7 and the values in `data/long_runs/`.
+
+## License
+
+- The code is under the MIT License, see [LICENSE](LICENSE).
+- The data in `data/` and the figures and tables in `output/` are under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0), see [data/LICENSE](data/LICENSE).
+
+To cite this package, see [CITATION.cff](CITATION.cff).

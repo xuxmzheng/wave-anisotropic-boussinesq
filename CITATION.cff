@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Code and data for: Compatible and incompatible initial data in the wave formulation of the 2D anisotropic Boussinesq system: long-time behavior through numerical studies"
+authors:
+  - family-names: Wu
+    given-names: Jiahong
+    affiliation: "Department of Mathematics, University of Notre Dame"
+  - family-names: Zheng
+    given-names: Xiaoming
+    affiliation: "Department of Mathematics, Central Michigan University"
