@@ -16,10 +16,10 @@ This draws all figures and prints all tables from the stored data, in about one 
 | Folder | Contents |
 |---|---|
 | `solver/` | `boussinesq.c`, the solver (C, MPI, FFTW 3), and its `Makefile` |
-| `runs/` | `runs.csv`, the parameters of all 97 runs, and `run.py`, which starts one of them |
-| `analysis/` | reduction of a run to the stored data (`collect.py`), traveling-wave measure and period (`traveling.py`), relative periodicity (`recurrence.py`), comparison of a new run with the stored data (`compare.py`) |
+| `runs/` | `runs.csv`, the parameters of all 99 runs, and `run.py`, which starts one of them |
+| `analysis/` | reduction of a run to the stored data (`collect.py`), traveling-wave measure and period (`traveling.py`), relative periodicity (`recurrence.py`), the same check for the velocity (`velocity_check.py`), comparison of a new run with the stored data (`compare.py`) |
 | `data/runs/` | one small file per run: norms, temperature at three points, and the fields shown in the figures |
-| `data/long_runs/` | results of the runs to t = 100000: period, measure, recurrence |
+| `data/long_runs/` | results of the runs to t = 100000: period, measure, recurrence; and of the two velocity checks (`velocity_check.csv`) |
 | `figures/` | the scripts below |
 | `output/` | the figures and tables that the scripts produce |
 
@@ -39,6 +39,8 @@ This draws all figures and prints all tables from the stored data, in about one 
 | Tables 4 and 5, types of behavior (also the examples in Table 1) | `figures/tables45.py` | all runs with nu = eta |
 | Table 6, W1 and the limit of u_1 | `figures/table6.py` | the runs of Figure 4 |
 | Table 7, relative periodic cases | `figures/table7.py` | four cases of Table 4 |
+| Section 6.4, theta and u repeat after T = 5.0873 | `analysis/velocity_check.py` | `set2_incompatible_nu1_eta1_eps7_N192_velocity` |
+| Section 6.5, theta and u repeat with the same P and s | `analysis/velocity_check.py` | `set1_incompatible_nu1_eta1_eps0.6_N128_velocity` |
 
 Tables 2 and 3 are analytical. The column `used_for` of `runs/runs.csv` gives the same information for each run. The scripts put the panels of a figure on one canvas, so the layout can differ slightly from the paper.
 
@@ -63,7 +65,16 @@ So the parameters in `runs.csv` define each run completely.
     python3 ../analysis/collect.py set1_incompatible_nu1_eta1_eps0.2_N256_early new.npz
     python3 ../analysis/compare.py new.npz set1_incompatible_nu1_eta1_eps0.2_N256_early
 
-`run.py NAME --prepare` only writes the folder with the file `input`, for use in a batch job. For runs with saved windows, `python3 analysis/traveling.py runs/NAME` and `python3 analysis/recurrence.py runs/NAME [guess of P]` compute the period and the measures. One time step takes about 2.3 ms for N = 128 on one processor core. The short runs need minutes, the runs to t = 100000 need 3 to 30 hours on 4 to 8 cores.
+`run.py NAME --prepare` only writes the folder with the file `input`, for use in a batch job. For runs with saved windows, `python3 analysis/traveling.py runs/NAME` and `python3 analysis/recurrence.py runs/NAME [guess of P]` compute the period and the measures.
+
+The two velocity checks need their runs first (about 5 minutes on one core and about 20 minutes on 3 cores):
+
+    python3 run.py set1_incompatible_nu1_eta1_eps0.6_N128_velocity -np 1
+    python3 ../analysis/velocity_check.py set1_incompatible_nu1_eta1_eps0.6_N128_velocity 3.902385 -0.2613783
+    python3 run.py set2_incompatible_nu1_eta1_eps7_N192_velocity -np 3
+    python3 ../analysis/velocity_check.py set2_incompatible_nu1_eta1_eps7_N192_velocity 5.0873
+
+One time step takes about 2.3 ms for N = 128 on one processor core. The short runs need minutes, the runs to t = 100000 need 3 to 30 hours on 4 to 8 cores.
 
 ## Notes on the data
 
