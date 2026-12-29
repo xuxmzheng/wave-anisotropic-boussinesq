@@ -5,7 +5,7 @@
 - Jiahong Wu, Department of Mathematics, University of Notre Dame, Notre Dame, IN 46556
 - Xiaoming Zheng, Department of Mathematics, Central Michigan University, Mount Pleasant, MI 48858
 
-**License:** MIT for the code, CC BY 4.0 for the data (see [License](#license)). **DOI:** will be added at release.
+**License:** MIT for the code, CC BY 4.0 for the data (see [License](#license)). **DOI:** [10.5281/zenodo.25739813](https://doi.org/10.5281/zenodo.25739813)
 
 The package contains the solver, the parameters of every run, the data behind the figures and tables, and one script for each figure and table.
 
