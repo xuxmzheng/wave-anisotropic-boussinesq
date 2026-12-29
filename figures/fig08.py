@@ -1,6 +1,6 @@
 """Figure 8: the traveling wave over one period at late times, eps=0.2, nu=eta=1, N=256."""
 from common import *
-r = Run('set1_incompatible_nu1_eta1_eps0.2_N256_long'); T = (99900, 99917, 99934, 99951)
+r = Run('set1_interchanged_nu1_eta1_eps0.2_N256_long'); T = (99900, 99917, 99934, 99951)
 f, A = snapshots(r, T, vmin=-6.98, vmax=4.02, scale=45)
 # "front": the crest of the upper contour theta = -0.485, followed with the wave speed 2 pi/50.82 from the first picture
 n = r.snap[T[0]][0].shape[0]; x = 2 * np.pi * np.arange(n) / n; up = np.where(x > np.pi)[0]

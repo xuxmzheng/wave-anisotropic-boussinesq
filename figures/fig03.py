@@ -1,9 +1,9 @@
-"""Figure 3: compatible data, first set, nu=eta=1: W2, the norm of the mean shear, and the final shear."""
+"""Figure 3: unforced data, first set, nu=eta=1: W2, the norm of the mean shear, and the final shear."""
 from common import *
 runs = (('0.001', 64, 1000), ('0.02', 128, 1000), ('0.2', 128, 1000), ('1', 128, 200), ('5', 256, 100))
 f, A = plt.subplots(1, 3, figsize=(6.5, 1.8), layout='constrained')
 for (e, N, tend), c in zip(runs, ('#1f77b4', '#2ca02c', '#ff7f0e', '#d62728', '#9467bd')):
-    r = Run('set1_compatible_nu1_eta1_eps%s_N%d' % (e, N)); t = r['t']; eps = float(e)
+    r = Run('set1_unforced_nu1_eta1_eps%s_N%d' % (e, N)); t = r['t']; eps = float(e)
     m = t <= 1000; A[0].semilogy(t[m], r['W2'][m] / eps, color=c)
     m = t <= 30; A[1].plot(t[m], r['ubar1_L2'][m] / eps, color=c, label=r'$\epsilon=%s$' % e)
     ub = r.snap[tend][1].mean(0) / eps; n = len(ub); x = np.linspace(0, 2 * np.pi, 400)

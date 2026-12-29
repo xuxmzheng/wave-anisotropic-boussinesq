@@ -1,4 +1,4 @@
-"""Tables 4 and 5 (and the numerical columns of Table 1): type of long-time behavior of every run with nu = eta.
+"""Tables 3 and 4 (and the numerical columns of Table 1): type of long-time behavior of every run with nu = eta.
 
 The type is decided from the last 200 time units of W2, ||u_2||_H1 and theta at three fixed points:
   ||u_2||_H1 decays to zero                     stratification        (rate: slope of log W2 on [100,300])
@@ -45,11 +45,11 @@ def classify(run):
 
 
 def main():
-    R = [r for r in csv.DictReader(open(os.path.join(ROOT, 'runs', 'runs.csv'))) if r['nu'] == r['eta'] and r['incompatible'] == '1' and ('table4' in r['used_for'] or 'table5' in r['used_for'])]
+    R = [r for r in csv.DictReader(open(os.path.join(ROOT, 'runs', 'runs.csv'))) if r['nu'] == r['eta'] and r['interchanged'] == '1' and ('table3' in r['used_for'] or 'table4' in r['used_for'])]
     trav = np.genfromtxt(os.path.join(DATA, 'long_runs', 'traveling_measure.csv'), delimiter=',', names=True)
     rel = np.genfromtxt(os.path.join(DATA, 'long_runs', 'relative_periodic_eps0.6.csv'), delimiter=',', names=True)
     for s in ('1', '2'):
-        print('\nTable %s (%s set of initial values)\n%-8s %-7s %-4s %-7s %s' % ('45'[int(s) - 1], ('first', 'second')[int(s) - 1], 'epsilon', 'nu=eta', 'N', 't_end', 'type'))
+        print('\nTable %s (%s set of initial values)\n%-8s %-7s %-4s %-7s %s' % ('34'[int(s) - 1], ('first', 'second')[int(s) - 1], 'epsilon', 'nu=eta', 'N', 't_end', 'type'))
         for r in sorted((r for r in R if r['data_set'] == s), key=lambda r: (float(r['epsilon']), -float(r['nu']), int(r['N']))):
             N = int(r['N'])
             if r['name'].endswith('_long') and r['epsilon'] == '0.2':

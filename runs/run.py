@@ -9,7 +9,7 @@ A run that was stopped continues from its last checkpoint when it is started aga
 import argparse, csv, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOLVER = os.path.join(HERE, '..', 'solver', 'boussinesq')
-KEYS = ('nu', 'eta', 'epsilon', 'data_set', 'incompatible', 'N', 'dt_norms', 'dt_print', 'dt_measure', 'len_measure', 'K_measure')
+KEYS = ('nu', 'eta', 'epsilon', 'data_set', 'interchanged', 'N', 'dt_norms', 'dt_print', 'dt_measure', 'len_measure', 'K_measure')
 
 
 def cases():

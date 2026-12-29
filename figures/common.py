@@ -66,16 +66,23 @@ def tracking(ax, run, lo, hi, points=(0, 1, 2), title='temperature at sample poi
     ax.set_xlim(lo, hi); ax.set_xlabel('t'); ax.set_title(title)
 
 
-def w_norms(ax, run, lo, hi, fit, ylim, fit_w3=True):
-    """W1, W2, W3 with the linear fits  W1 = a + b t  and  W3 = c t  on the interval fit"""
-    t = run['t']; m = (t >= lo) & (t <= hi); q = (t >= fit[0]) & (t <= fit[1])
-    for k, c in (('W1', RED), ('W2', BLUE), ('W3', GREEN)): ax.semilogy(t[m], np.where(run[k][m] > 0, run[k][m], np.nan), color=c, label='$%s_%s$' % (k[0], k[1]))
+def w_norms(ax, run, lo, hi, fit, ylim, yticks, band=None, legend=dict(loc='upper right'), title='$W_1, W_2$'):
+    """W1 and W2 with the linear fit  W1 = a + b t  on the interval fit. band=(t0, L): for t > t0, where the stored times are
+    not evenly spaced and W2 oscillates, W2 is shown by its range over intervals of length L."""
+    t = run['t']; W1, W2 = run['W1'], run['W2']; m = (t >= lo) & (t <= hi); q = (t >= fit[0]) & (t <= fit[1])
+    ax.semilogy(t[m], W1[m], color=RED, label='$W_1$')
+    k = m if band is None else m & (t <= band[0])
+    ax.semilogy(t[k], np.where(W2[k] > 0, W2[k], np.nan), color=BLUE, label='$W_2$')
+    if band:
+        e = np.arange(band[0], hi + 1e-9, band[1]); x, low, high = [], [], []
+        for a, b in zip(e[:-1], e[1:]):
+            k = (t >= a) & (t <= b)
+            if k.any(): x += [a, b]; low += [W2[k].min()] * 2; high += [W2[k].max()] * 2
+        ax.fill_between(x, low, high, color=BLUE, lw=0.5)
     num = lambda v: ('%.2g' % v).replace('e+0', 'e')
-    if fit_w3:
-        c = np.sum(run['W3'][q] * t[q]) / np.sum(t[q]**2); ax.semilogy(t[m], np.where(t[m] > 0, c * t[m], np.nan), 'k--', label=num(c) + 't'); print('  W3 fit: %.3g t' % c)
-    b, a = np.polyfit(t[q], run['W1'][q], 1); ax.semilogy(t[m], a + b * t[m], 'm--', label=num(a) + '+' + num(b) + 't'); print('  W1 fit: %.3g + %.3g t' % (a, b))
-    ax.set_xlim(lo, hi); ax.set_ylim(*ylim); ax.set_xlabel('t'); ax.set_title('$W_1, W_2, W_3$')
-    ax.legend(loc='upper right', ncol=2, fontsize=6, labelspacing=0.2, handlelength=1.5, columnspacing=0.8, borderpad=0.3)
+    b, a = np.polyfit(t[q], W1[q], 1); ax.semilogy(t[m], a + b * t[m], 'm--', label=num(a) + '+' + num(b) + 't'); print('  W1 fit: %.3g + %.3g t' % (a, b))
+    ax.set_xlim(lo, hi); ax.set_ylim(*ylim); ax.set_yticks(yticks); ax.minorticks_off(); ax.set_xlabel('t'); ax.set_title(title)
+    if legend: ax.legend(fontsize=6, labelspacing=0.2, handlelength=1.5, borderpad=0.3, framealpha=1, **legend)
 
 
 def label(axes, letters):

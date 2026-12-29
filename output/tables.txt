@@ -1,5 +1,5 @@
 
-Table 4 (first set of initial values)
+Table 3 (first set of initial values)
 epsilon  nu=eta  N    t_end   type
 1e-05    2       128  2000    Stratification, W2 ~ exp(-0.0139 t)
 1e-05    1       128  2000    Stratification, W2 ~ exp(-0.0278 t)
@@ -49,7 +49,7 @@ epsilon  nu=eta  N    t_end   type
 2        0.5     128  10000   Bounded oscillation
 2        0.5     192  10000   Bounded oscillation
 
-Table 5 (second set of initial values)
+Table 4 (second set of initial values)
 epsilon  nu=eta  N    t_end   type
 1e-05    2       128  2000    Stratification, W2 ~ exp(-0.0139 t)
 1e-05    1       128  2000    Stratification, W2 ~ exp(-0.0278 t)
@@ -79,34 +79,41 @@ epsilon  nu=eta  N    t_end   type
 15       0.5     192  10000   Bounded oscillation
 15       0.5     256  10000   Bounded oscillation
 
-Table 6
-epsilon | nu=eta=1: W1, ||u_1||_H1 | nu=2, eta=1: W1, ||u_1||_H1 | ||u_1||_H1/eps for nu=2 | largest ||theta-eps thetabar_0||, ||u_2||_H1
-0.01    | 8.82e+02  2.66e-05 | 3.44e+03  1.22e-01 | 12.22 | 8e-10  3e-11
-0.001   | 8.80e+00  3.37e-08 | 3.44e+01  1.35e-02 | 13.50 | 5e-13  3e-14
-0.0001  | 8.80e-02  3.38e-11 | 3.44e-01  1.35e-03 | 13.51 | 5e-16  1e-15
-1e-5    | 8.80e-04  3.38e-14 | 3.44e-03  1.35e-04 | 13.51 | 9e-18  1e-16
-1e-6    | 8.80e-06  3.38e-17 | 3.44e-05  1.35e-05 | 13.51 | 9e-19  1e-17
-
-Table 7
-nu=eta  eps   N    P from W2   | stored: P        s/(2pi)     mismatch
-0.5     0.2   128  7.9594      | 7.959380  -0.261737  1e-07
-0.5     0.2   192  7.9594      | 7.959380  -0.261737  9e-08
-1       0.4   128  4.7741      | 4.774100  +0.152337  4e-08
-1       0.4   192  4.7741      | 4.774100  +0.152337  2e-08
-1       0.6   128  -           | 3.902385  -0.261378  2e-07
-1       0.6   192  3.9024      | 3.902385  -0.261378  2e-07
-1       0.6   256  -           | 3.902385  -0.261378  2e-07
-2       2     128  2.0232      | 2.023208  +0.221535  2e-08
+Table 5
+nu=eta  eps   N    P from W2   | stored: P        s/(2pi)     mismatch   states every
+0.5     0.2   128  7.9594      | 7.959380  -0.261737  1.0e-07    0.1
+0.5     0.2   192  7.9594      | 7.959380  -0.261737  9.2e-08    0.1
+1       0.4   128  4.7741      | 4.774100  +0.152337  4.5e-08    0.1
+1       0.4   192  4.7741      | 4.774100  +0.152337  2.4e-08    0.1
+1       0.6   128  -           | 3.902385  -0.261378  2.0e-07    0.1
+1       0.6   192  3.9024      | 3.902385  -0.261378  2.0e-07    0.1
+1       0.6   256  -           | 3.902385  -0.261378  2.0e-07    0.1
+2       2     128  2.0232      | 2.023208  +0.221535  1.7e-08    0.02
 
 Numbers in the text
-Section 4.1, compatible data: ||ubar_1|| at the end of the run on two meshes (stored in single precision, about 1e-7)
+Section 4.1, unforced data: ||ubar_1|| at the end of the run on two meshes (stored in single precision, about 1e-7)
   eps=0.001  N=64: 2.2147589e-03   N=96: 2.2147589e-03   relative difference 0e+00
   eps=1      N=128: 3.1076963e+00   N=192: 3.1076963e+00   relative difference 0e+00
   eps=5      N=256: 1.6978468e+01   N=192: 1.6978470e+01   relative difference 1e-07
-Section 5, compatible data, eps=0.001 and the linear solution (run with eps=1e-7, divided by eps)
+Section 5, unforced data, eps=0.001 and the linear solution (run with eps=1e-7, divided by eps)
   largest relative difference of W2 for t <= 60: 8.8e-05
   final ||ubar_1|| relative to its linear value: 0.9970
-Section 6.3, incompatible data, eps=0.2, t=500: relative L2 difference of theta from N=256
+  eps=0.001: largest relative change of ||ubar_1|| for t >= 80: 0e+00
+  eps=0.02: largest relative change of ||ubar_1|| for t >= 80: 0e+00
+  eps=0.2: largest relative change of ||ubar_1|| for t >= 80: 2e-07
+  eps=1: largest relative change of ||ubar_1|| for t >= 80: 0e+00
+  eps=5: largest relative change of ||ubar_1|| for t >= 80: 0e+00
+Section 6.1, interchanged data, eps=1e-4, nu=eta=1: W2 at t=2000 (rounding level)
+  N=128: 4.3e-16   N=64: 1.4e-17
+Section 6.2, second set, interchanged data, eps=3, nu=eta=1: the first and the second steady state
+  N=192: max|u| = 1.78 at t=5000, 1.85 at t=20000
+  N=256: max|u| = 1.78 at t=5000, 1.85 at t=20000
+Section 6.3, interchanged data, eps=0.2, t=500: relative L2 difference of theta from N=256
   N=128: 8.49e-05
   N=192: 3.67e-06
+Section 6.3, traveling waves for nu != eta: period and measure of theta at the last start time
+  nu=2 eta=1 eps=0.6 N=128: T = 29.37, measure 1e-13
+  nu=2 eta=1 eps=0.6 N=192: T = 29.36, measure 1e-13
+  nu=1 eta=1.2 eps=0.2 N=128: T = 50.82, measure 2e-10
+  nu=1 eta=1.2 eps=0.2 N=192: T = 50.66, measure 2e-09
 

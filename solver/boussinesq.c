@@ -3,8 +3,8 @@
    Vorticity-temperature form of the first-order system that is equivalent to the wave formulation of the paper:
       w_t     + u.grad w     = nu D_11 w      + D_1 theta + rho,     rho = D_1 R_u2 - D_2 R_u1
       theta_t + u.grad theta = eta D_22 theta - u2        + q,       q   = R_theta
-   Compatible initial data:   R = 0.
-   Incompatible initial data: R(0) = ( nu (D_22 - D_11) u(0), eta (D_11 - D_22) theta(0) ).
+   Unforced initial data:   R = 0.
+   Interchanged initial data: R(0) = ( nu (D_22 - D_11) u(0), eta (D_11 - D_22) theta(0) ).
    R solves its own linear system. Each Fourier mode of R is advanced with its exact 2x2 matrix exponential.
    The modes k1=0 of w and theta are written as (exact solution without the products u.grad) + deviation, and only the
    deviation is advanced. So the limits of the horizontal means carry no time-step error.
@@ -32,7 +32,7 @@ typedef double complex cplx;
 
 /* ---------- parameters from "input" ---------- */
 double TMAX, dt, dt_norms, dt_print, eta, nu, epsilon, WALL_HOURS, dt_measure, len_measure;
-int N0, N1, data_set, incompatible, irestart, K_measure;
+int N0, N1, data_set, interchanged, irestart, K_measure;
 char restart;
 
 /* ---------- parallel layout and arrays ---------- */
@@ -59,7 +59,7 @@ static char *findline(const char *name, int optional){
 static double getd(const char *name){ double a; if(sscanf(findline(name,0),"%lf",&a)!=1) quit("cannot read in input:",name); if(my_rank==0) printf(" read %-12s = %g\n",name,a); return a; }
 static double getopt_d(const char *name, double def){ return findline(name,1) ? getd(name) : def; }
 static void ReadInput(void){
-   nu=getd("nu"); eta=getd("eta"); epsilon=getd("epsilon"); data_set=(int)getd("data_set"); incompatible=(int)getd("incompatible");
+   nu=getd("nu"); eta=getd("eta"); epsilon=getd("epsilon"); data_set=(int)getd("data_set"); interchanged=(int)getd("interchanged");
    N0=N1=(int)getd("N"); TMAX=getd("TMAX"); dt=getd("dt"); dt_norms=getd("dt_norms"); dt_print=getd("dt_print");
    /* the rest may be left out */
    restart='n'; if(findline("restart",1) && (sscanf(findline("restart",0)," %c",&restart)!=1 || !strchr("nya",restart))) quit("restart must be n, y or a","");
@@ -122,8 +122,8 @@ static void trim_text(const char *fn, double t){
    L[1] = thbar(0) with the residual, which is constant for these modes; exp(-eta k2^2 t) thbar(0) without it */
 static int ns, *shear;  static cplx *sh0[2];
 static cplx exact(int s, int j, double t){ double q=k2[shear[j]]*k2[shear[j]], e=eta*q*t;
-   if(s==1) return incompatible ? sh0[1][j] : exp(-e)*sh0[1][j];
-   return incompatible ? sh0[0][j]*(eta>0 ? 1+nu/eta*expm1(-e) : 1-nu*q*t) : sh0[0][j]; }
+   if(s==1) return interchanged ? sh0[1][j] : exp(-e)*sh0[1][j];
+   return interchanged ? sh0[0][j]*(eta>0 ? 1+nu/eta*expm1(-e) : 1-nu*q*t) : sh0[0][j]; }
 static void add_exact(cplx **Y, double t, double sign){ for(int s=0;s<2;s++) for(int j=0;j<ns;j++) Y[s][shear[j]]+=sign*exact(s,j,t); }
 
 static double theta0_1d(double s){ return 205.0/36-4*cos(s)-cos(2*s)-4.0/9*cos(3*s)-0.25*cos(4*s); }
@@ -167,7 +167,7 @@ int main(int argc, char **argv){
    fftw_mpi_execute_dft_r2c(planR2C,phys,spec);
    for(int m=0;m<ND;m++) if(keep[m]){ double s=1.0/((double)N0*N1), a=k1[m]*k1[m]-k2[m]*k2[m];
       S[0][m]=s*(I*k1[m]*spec[4*m+1]-I*k2[m]*spec[4*m]); S[1][m]=s*spec[4*m+2]; if(k1[m]==0) thbar0[m]=S[1][m];
-      if(incompatible && k1[m]!=0){ R[0][m]=nu*a*S[0][m]; R[1][m]=-eta*a*S[1][m]; } }   /* R(0); it is zero for the compatible data. k1=0: see exact() */
+      if(interchanged && k1[m]!=0){ R[0][m]=nu*a*S[0][m]; R[1][m]=-eta*a*S[1][m]; } }   /* R(0); it is zero for the unforced data. k1=0: see exact() */
    shear=(int*)calloc(ND+1,sizeof(int)); for(int m=0;m<ND;m++) if(keep[m] && k1[m]==0) shear[ns++]=m;
    for(int s=0;s<2;s++){ sh0[s]=newc(); for(int j=0;j<ns;j++) sh0[s][j]=S[s][shear[j]]; }
 
@@ -217,7 +217,7 @@ int main(int argc, char **argv){
             if(access(fn,F_OK)==0 && truncate(fn,12+n*rec)) quit("cannot shorten",fn); } }
       int newfile = !from_state || access("norms",F_OK)!=0;
       fnorm=fopen("norms",from_state?"a":"w"); ftrack=fopen("tracking",from_state?"a":"w"); if(!fnorm||!ftrack) quit("cannot write","norms or tracking");
-      if(newfile){ fprintf(fnorm,"# N=%d dt=%g nu=%g eta=%g epsilon=%g data_set=%d incompatible=%d\n# t  W2  W3  |u1|_H1  |u2|_H1  |theta-thbar(0)|_L2  |ubar1|_L2  umax  tail(w)  tail(theta)  Re,Im of theta^(1,1)  W1  int|D1u|^2_H2  int|D2th~|^2_H2  int|D1th|^2_L2  |u|^2_H2  |theta|^2_H2 (mean of theta = 0)\n",N0,dt,nu,eta,epsilon,data_set,incompatible);
+      if(newfile){ fprintf(fnorm,"# N=%d dt=%g nu=%g eta=%g epsilon=%g data_set=%d interchanged=%d\n# t  W2  W3  |u1|_H1  |u2|_H1  |theta-thbar(0)|_L2  |ubar1|_L2  umax  tail(w)  tail(theta)  Re,Im of theta^(1,1)  W1  int|D1u|^2_H2  int|D2th~|^2_H2  int|D1th|^2_L2  |u|^2_H2  |theta|^2_H2 (mean of theta = 0)\n",N0,dt,nu,eta,epsilon,data_set,interchanged);
          fprintf(ftrack,"# t  theta at the points (3,105) (57,49) (80,98) (121,13) of the 128 grid, mean of theta = 0\n"); }
       printf("N=%d dt=%g TMAX=%g nprocs=%d, %d start times for the measure\n",N0,dt,TMAX,nprocs,nm); fflush(stdout); }
 
@@ -235,7 +235,7 @@ int main(int argc, char **argv){
       if(it%it_norms==0 || it==itmax){                             /* norms and tracking */
          double v[18]={0}, big[4]={0}, G[18], B[4];                /* sums: u~, th~, u1, u2, th-thbar0, ubar1, Re, Im, four points */
          for(int m=0;m<ND;m++) if(keep[m]){ double q1=k1[m]*k1[m], q2=k2[m]*k2[m], aw=cabs(Y[0][m]), at=cabs(Y[1][m]), H=1+ksq[m];
-            double u1=wt[m]*aw*aw*q2*ksqi[m]*ksqi[m], u2=wt[m]*aw*aw*q1*ksqi[m]*ksqi[m], z=cabs(k1[m]==0 && incompatible ? S[1][m] : Y[1][m]-thbar0[m]);
+            double u1=wt[m]*aw*aw*q2*ksqi[m]*ksqi[m], u2=wt[m]*aw*aw*q1*ksqi[m]*ksqi[m], z=cabs(k1[m]==0 && interchanged ? S[1][m] : Y[1][m]-thbar0[m]);
             v[2]+=H*u1; v[3]+=H*u2; v[4]+=wt[m]*z*z; v[12]+=h2[m]*aw*aw*ksqi[m]; v[13]+=h2[m]*at*at; if(k1[m]!=0){ v[0]+=H*(u1+u2); v[1]+=H*wt[m]*at*at; } else v[5]+=u1;
             if(k1[m]==1&&k2[m]==1){ v[6]=creal(Y[1][m]); v[7]=cimag(Y[1][m]); }
             for(int p=0;p<4;p++) v[8+p]+=wt[m]*creal(Y[1][m]*cexp(I*2*PI/128*(k1[m]*sx[p]+k2[m]*sy[p])));

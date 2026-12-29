@@ -6,7 +6,7 @@ os.makedirs(OUT, exist_ok=True)
 for i in range(1, 15):
     print('Figure %d' % i, flush=True); subprocess.run([sys.executable, 'fig%02d.py' % i], cwd=FIG, check=True)
 text = ''
-for title, script in (('', 'tables45.py'), ('Table 6\n', 'table6.py'), ('Table 7\n', 'table7.py'), ('Numbers in the text\n', 'text_values.py')):
+for title, script in (('', 'tables34.py'), ('Table 5\n', 'table5.py'), ('Numbers in the text\n', 'text_values.py')):
     text += title + subprocess.run([sys.executable, script], cwd=FIG, check=True, stdout=subprocess.PIPE, universal_newlines=True).stdout + '\n'
 print(text)
 with open(os.path.join(OUT, 'tables.txt'), 'w') as f: f.write(text)
