@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite it as below."
 title: "Code and data for: Initial time derivatives, traveling waves and relative periodic solutions in the wave formulation of the 2D anisotropic Boussinesq system"
+version: 1.0.0
 authors:
   - family-names: Wu
     given-names: Jiahong

@@ -27,6 +27,7 @@ This draws all figures and prints all tables from the stored data, in about one 
 | `data/long_runs/` | results of the runs to t = 100000: period, measure, recurrence; and of the velocity checks (`velocity_check.csv`) |
 | `figures/` | the scripts below |
 | `output/` | the figures (PNG, 600 dpi) and tables that the scripts produce |
+| `movie/` | movies (MP4) of 10 cases of Section 6, see [movie/README.md](movie/README.md) |
 
 ## Which script makes what
 
@@ -97,6 +98,6 @@ One time step takes about 2.3 ms for N = 128 on one processor core. The short ru
 ## License
 
 - The code is under the MIT License, see [LICENSE](LICENSE).
-- The data in `data/` and the figures and tables in `output/` are under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0), see [data/LICENSE](data/LICENSE).
+- The data in `data/`, the figures and tables in `output/` and the movies in `movie/` are under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0), see [data/LICENSE](data/LICENSE).
 
 To cite this package, see [CITATION.cff](CITATION.cff).
